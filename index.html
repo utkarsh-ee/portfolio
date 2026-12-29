@@ -27,6 +27,8 @@ section{margin-bottom:96px}
 .row p{margin:0;color:var(--muted);max-width:60ch}
 footer{border-top:1px solid var(--line);padding-top:48px}
 #garden{height:380px}
+#intro{position:fixed;inset:0;z-index:20;background:#fff;transition:background .9s}
+#intro canvas{height:100%}
 @media(max-width:700px){nav{position:static;padding:16px 5vw;gap:18px;flex-wrap:wrap}#corner{width:92%;height:200px}.row{grid-template-columns:1fr}}
 </style>
 </head>
@@ -73,7 +75,7 @@ const themes=[
  ["#d06a12","appapprange2"],
  ["#4a4f58",'T(app,).click()expect().to_be_visible()files=[]pay_:']];
 
-function garden(cv,corner){
+function garden(cv,mode){
   const g=cv.getContext("2d");
   let cells=[],grid=new Map(),W=0,H=0,trail=[],last=null;
   function build(){
@@ -91,7 +93,9 @@ function garden(cv,corner){
       }
     }
     const any=()=>Math.random()*5|0;
-    if(corner){
+    if(mode==="full"){
+      for(let y=0;y<rows+4;y+=5)for(let x=0;x<cols+4;x+=5)blob(x+Math.random()*3,y+Math.random()*3,3.5+Math.random()*2,any());
+    }else if(mode==="corner"){
       // dense in the top-left corner, thinning outward
       for(let y=0;y<rows;y+=4)for(let x=0;x<cols;x+=4){
         const k=Math.hypot(x/cols,y/rows);
@@ -140,14 +144,39 @@ function garden(cv,corner){
       if(c.on){g.fillStyle=c.c;g.fillText(c.ch,c.x,c.y)}
       else g.clearRect(c.x-SX/2,c.y-SY/2,SX,SY);
     }
-    requestAnimationFrame(frame);
+    if(cv.isConnected)requestAnimationFrame(frame);
   }
   let width=innerWidth;
-  addEventListener("resize",()=>{if(innerWidth!==width){width=innerWidth;build()}});
+  addEventListener("resize",()=>{if(cv.isConnected&&innerWidth!==width){width=innerWidth;build()}});
   build();requestAnimationFrame(frame);
+  return ()=>cells;
 }
-garden(document.getElementById("corner"),true);
-garden(document.getElementById("garden"),false);
+const top=garden(document.getElementById("corner"),"corner");
+const footEl=document.getElementById("garden"),foot=garden(footEl,"footer");
+
+// on every load: fill the screen, clear it in a wave, then scatter back into top and footer
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const hide=(cells,delay)=>{const now=performance.now();for(const c of cells){c.from=0;c.to=now+delay+Math.random()*700}};
+  hide(top(),Infinity);hide(foot(),Infinity);
+  const intro=document.createElement("div"),cv=document.createElement("canvas");
+  intro.id="intro";intro.setAttribute("aria-hidden","true");intro.append(cv);document.body.append(intro);
+  const full=garden(cv,"full");
+  setTimeout(()=>{
+    const now=performance.now();
+    for(const c of full()){
+      c.from=now+Math.hypot(c.x-innerWidth/2,c.y-innerHeight/2)*.7+Math.random()*150;
+      c.to=Infinity;
+    }
+    intro.style.background="transparent";intro.style.pointerEvents="none";
+    hide(top(),700);
+  },900);
+  setTimeout(()=>{
+    intro.remove();
+    // the footer scatters in when it is first scrolled into view
+    const seen=new IntersectionObserver(([en])=>{if(en.isIntersecting){hide(foot(),150);seen.disconnect()}});
+    seen.observe(footEl);
+  },2200);
+}
 })();
 </script>
 </body>
