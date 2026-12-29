@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Utkarsh Mishra, portfolio</title>
+<meta name="claude:search" content="A light portfolio website for Utkarsh Mishra with interactive fields of colorful code characters at the top left and in the footer. Moving the pointer clears a stroke and clicking sends a wave. Includes education, certificates, about and LinkedIn contact sections.">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#14201c;--muted:#56605c;--line:#e3e7e5;--bg:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "Schibsted Grotesk",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:2px solid #1f6fd1;outline-offset:3px}
+canvas{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+header{position:relative}
+#corner{width:min(62%,760px);height:300px}
+nav{position:absolute;top:28px;right:5vw;display:flex;gap:28px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.wrap{padding:0 5vw}
+h1{font-weight:400;text-transform:uppercase;letter-spacing:-.035em;line-height:.98;font-size:clamp(2.6rem,7vw,5.6rem);margin:8px 0 40px}
+.intro{max-width:30ch;font-size:1.4rem;margin:0 0 96px}
+h2{font-weight:400;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.02em;margin:0 0 28px}
+section{margin-bottom:96px}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
+.row h3{margin:0;font-size:1.25rem;font-weight:500}
+.row p{margin:0;color:var(--muted);max-width:60ch}
+footer{border-top:1px solid var(--line);padding-top:48px}
+#garden{height:380px}
+@media(max-width:700px){nav{position:static;padding:16px 5vw;gap:18px;flex-wrap:wrap}#corner{width:92%;height:200px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<nav><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#about">About</a><a href="#hello">Say hello</a></nav>
+<canvas id="corner" aria-label="Decorative code characters that clear under the pointer"></canvas>
+</header>
+<main class="wrap">
+<h1>Utkarsh Mishra,<br>aspiring ASIC design engineer.</h1>
+<p class="intro">I study electrical and electronics engineering at IIT Madras, with a passion for microelectronics and VLSI.</p>
+
+<section id="education">
+<h2>Education</h2>
+<div class="row"><h3>Indian Institute of Technology Madras</h3><p>BS in Electrical and Electronics Engineering, January 2025 to May 2029</p></div>
+</section>
+
+<section id="certificates">
+<h2>Certificates</h2>
+<div class="row"><h3>Inside the Grey Box: A Peek into FPGA Accelerators</h3><p>IIT Madras, June 2026. FPGAs and hardware architecture.</p></div>
+<div class="row"><h3>Introduction to Programming Using Python</h3><p>Harvard University, April 2025. Python and object-oriented programming.<br>Credential ID c0e23cd0-b81f-40c4-8c70-8a6e979d5029</p></div>
+</section>
+
+<section id="about">
+<h2>About me</h2>
+<div class="row"><h3>Who I am</h3><p>A motivated, detail-driven student based in Gorakhpur, Uttar Pradesh.</p></div>
+<div class="row"><h3>Where I’m headed</h3><p>I want to apply my technical skills to real problems, grow in electronic devices and contribute to innovative electronic system design.</p></div>
+<div class="row"><h3>Skills</h3><p>C, Python, object-oriented programming, FPGA and hardware architecture</p></div>
+</section>
+
+<section id="hello">
+<h2>Say hello</h2>
+<p><a href="https://www.linkedin.com/in/utkarsh-ee/" target="_blank" rel="noopener">Message me on LinkedIn</a></p>
+</section>
+</main>
+<footer><canvas id="garden" aria-label="Decorative field of code characters that clears under the pointer"></canvas></footer>
+<script>
+(()=>{
+const SX=9,SY=11,LIFE=550;
+const themes=[
+ ["#3d8f1f",'"BUG-08""simulate-401""Expired""10""login-view""toast-error""tx-view-106"'],
+ ["#1f6fd1","@bugtest_401test_blank_merchanttest_listener_leak"],
+ ["#8a3fc9","defforin"],
+ ["#d06a12","appapprange2"],
+ ["#4a4f58",'T(app,).click()expect().to_be_visible()files=[]pay_:']];
+
+function garden(cv,corner){
+  const g=cv.getContext("2d");
+  let cells=[],grid=new Map(),W=0,H=0,trail=[],last=null;
+  function build(){
+    const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;
+    W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+    g.font='600 12px "JetBrains Mono",ui-monospace,monospace';g.textAlign="center";g.textBaseline="middle";
+    const cols=Math.ceil(W/SX),rows=Math.ceil(H/SY);grid=new Map();
+    function blob(cx,cy,rad,t){
+      const [c,str]=themes[t],phase=Math.random()*6;let n=Math.random()*str.length|0;
+      for(let y=Math.floor(cy-rad-2);y<=cy+rad+2;y++)for(let x=Math.floor(cx-rad-2);x<=cx+rad+2;x++){
+        if(x<0||y<0||x>=cols||y>=rows)continue;
+        const dx=x-cx,dy=y-cy,edge=rad*(1+.22*Math.sin(5*Math.atan2(dy,dx)+phase))+Math.random()-.5;
+        if(Math.hypot(dx,dy)>edge)continue;
+        grid.set(x+","+y,{x:x*SX+SX/2,y:y*SY+SY/2,c,ch:str[n++%str.length],on:false,off:false});
+      }
+    }
+    const any=()=>Math.random()*5|0;
+    if(corner){
+      // dense in the top-left corner, thinning outward
+      for(let y=0;y<rows;y+=4)for(let x=0;x<cols;x+=4){
+        const k=Math.hypot(x/cols,y/rows);
+        if(k<.95)blob(x+Math.random()*3,y+Math.random()*3,Math.max(1,4.5*(1-k*.8)+Math.random()),any());
+      }
+    }else{
+      for(let x=0;x<cols;x+=5)blob(x+Math.random()*4,rows*.78+Math.random()*rows*.22,4+Math.random()*4,0);
+      for(let x=0;x<cols;x+=3)blob(x+Math.random()*3,rows*.45+Math.random()*rows*.55,3+Math.random()*3,any());
+      for(let i=0;i<cols/4;i++)blob(Math.random()*cols,rows*.25+Math.random()*rows*.2,1+Math.random(),any());
+    }
+    cells=[...grid.values()];trail=[];
+  }
+  cv.addEventListener("pointermove",e=>{
+    const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,t=performance.now();
+    if(last){
+      const dist=Math.hypot(x-last.x,y-last.y),speed=dist/Math.max(t-last.t,8);
+      const w=last.w+(Math.max(6,34-speed*16)-last.w)*.25,n=Math.ceil(dist/5)||1;
+      for(let i=1;i<=n;i++)trail.push({x:last.x+(x-last.x)*i/n,y:last.y+(y-last.y)*i/n,w:last.w+(w-last.w)*i/n,t:last.t+(t-last.t)*i/n});
+      last={x,y,t,w};
+    }else last={x,y,t,w:6};
+  });
+  cv.addEventListener("pointerleave",()=>last=null);
+  cv.addEventListener("pointercancel",()=>last=null);
+  cv.addEventListener("pointerdown",e=>{
+    if(e.button!==0)return;
+    const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,now=performance.now();
+    for(const c of cells){
+      const d=Math.hypot(c.x-x,c.y-y);
+      c.from=now+d*.3+Math.random()*60;
+      c.to=now+450+d*.15+Math.random()*550;
+    }
+  });
+  function frame(now){
+    trail=trail.filter(p=>now-p.t<LIFE);
+    for(const c of cells)c.off=now>=c.from&&now<c.to;
+    for(const p of trail){
+      const age=Math.max(0,now-p.t)/LIFE,rad=p.w*Math.min(1,.35+age*4)*(1-age*age);
+      for(let y=Math.floor((p.y-rad)/SY);y<=(p.y+rad)/SY;y++)for(let x=Math.floor((p.x-rad)/SX);x<=(p.x+rad)/SX;x++){
+        const c=grid.get(x+","+y);
+        if(c&&Math.hypot(c.x-p.x,c.y-p.y)<rad)c.off=true;
+      }
+    }
+    for(const c of cells){
+      if(c.on===!c.off)continue;
+      c.on=!c.off;
+      if(c.on){g.fillStyle=c.c;g.fillText(c.ch,c.x,c.y)}
+      else g.clearRect(c.x-SX/2,c.y-SY/2,SX,SY);
+    }
+    requestAnimationFrame(frame);
+  }
+  let width=innerWidth;
+  addEventListener("resize",()=>{if(innerWidth!==width){width=innerWidth;build()}});
+  build();requestAnimationFrame(frame);
+}
+garden(document.getElementById("corner"),true);
+garden(document.getElementById("garden"),false);
+})();
+</script>
+</body>
+</html>
