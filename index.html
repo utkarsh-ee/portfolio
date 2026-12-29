@@ -164,11 +164,11 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   setTimeout(()=>{
     const now=performance.now();
     for(const c of full()){
-      c.from=now+Math.hypot(c.x-innerWidth/2,c.y-innerHeight/2)*.7+Math.random()*150;
+      c.from=now+Math.random()*900;
       c.to=Infinity;
     }
     intro.style.background="transparent";intro.style.pointerEvents="none";
-    hide(top(),700);
+    hide(top(),450);
   },900);
   setTimeout(()=>{
     intro.remove();
