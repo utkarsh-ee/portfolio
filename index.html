@@ -5,21 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Utkarsh Mishra, portfolio</title>
 <meta name="claude:search" content="A light portfolio website for Utkarsh Mishra with interactive fields of colorful code characters at the top left and in the footer. Moving the pointer clears a stroke and clicking sends a wave. Includes education, certificates, about and LinkedIn contact sections.">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#14201c;--muted:#56605c;--line:#e3e7e5;--bg:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "Schibsted Grotesk",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+h1::after{content:"_";color:#3d8f1f}
+h2::before{content:"// ";color:#3d8f1f}
+.row h3::before{content:"> ";color:#8a3fc9}
+nav a::before{content:"./";color:#1f6fd1}
 a{color:inherit;text-underline-offset:4px}
 a:focus-visible{outline:2px solid #1f6fd1;outline-offset:3px}
-canvas{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+canvas{display:block;width:100%;touch-action:pan-y}
+html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M3 2v18l5-5h8z' fill='%2314201c' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 3 2,auto}
+a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M3 2v18l5-5h8z' fill='%231f6fd1' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 3 2,pointer}
+canvas{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ctext x='12' y='17' text-anchor='middle' font-family='monospace' font-size='15' font-weight='bold' fill='%2314201c' stroke='white' stroke-width='3' paint-order='stroke'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E") 12 12,crosshair}
 header{position:relative}
 #corner{width:min(62%,760px);height:300px}
-nav{position:absolute;top:28px;right:5vw;display:flex;gap:28px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 28px;padding:12px 5vw;background:var(--bg);border-bottom:1px solid var(--line)}
+section{scroll-margin-top:90px}
 nav a{text-decoration:none}nav a:hover{text-decoration:underline}
 .wrap{padding:0 5vw}
-h1{font-weight:400;text-transform:uppercase;letter-spacing:-.035em;line-height:.98;font-size:clamp(2.6rem,7vw,5.6rem);margin:8px 0 40px}
-.intro{max-width:30ch;font-size:1.4rem;margin:0 0 96px}
+h1{font-weight:500;letter-spacing:-.04em;line-height:1.15;font-size:clamp(1.6rem,5vw,4rem);margin:8px 0 32px}
+.intro{max-width:46ch;font-size:1.1rem;margin:0 0 96px}
 h2{font-weight:400;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.02em;margin:0 0 28px}
 section{margin-bottom:96px}
 .row{display:grid;grid-template-columns:1fr 2fr;gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
@@ -27,14 +35,16 @@ section{margin-bottom:96px}
 .row p{margin:0;color:var(--muted);max-width:60ch}
 footer{border-top:1px solid var(--line);padding-top:48px}
 #garden{height:380px}
-#intro{position:fixed;inset:0;z-index:20;background:#fff;transition:background .9s}
+#intro{position:fixed;inset:0;z-index:20;background:var(--bg);transition:background .9s}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#e6f1ec;--muted:#9db0a8;--line:#22302b;--bg:#07090d}
+#theme{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:0 10px;cursor:pointer}
 #intro canvas{height:100%}
-@media(max-width:700px){nav{position:static;padding:16px 5vw;gap:18px;flex-wrap:wrap}#corner{width:92%;height:200px}.row{grid-template-columns:1fr}}
+@media(max-width:700px){nav{justify-content:flex-start;gap:6px 16px;font-size:14px}#corner{width:92%;height:200px}.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<nav><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#about">About</a><a href="#hello">Say hello</a><button id="theme" type="button" aria-pressed="false">dark: off</button></nav>
 <header>
-<nav><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#about">About</a><a href="#hello">Say hello</a></nav>
 <canvas id="corner" aria-label="Decorative code characters that clear under the pointer"></canvas>
 </header>
 <main class="wrap">
@@ -61,13 +71,25 @@ footer{border-top:1px solid var(--line);padding-top:48px}
 
 <section id="hello">
 <h2>Say hello</h2>
-<p><a href="https://www.linkedin.com/in/utkarsh-ee/" target="_blank" rel="noopener">Message me on LinkedIn</a></p>
+<div class="row"><h3>linkedin</h3><p><a href="https://www.linkedin.com/in/utkarsh-ee/" target="_blank" rel="noopener">linkedin.com/in/utkarsh-ee</a></p></div>
+<div class="row"><h3>github</h3><p><a href="https://github.com/utkarsh-ee" target="_blank" rel="noopener">github.com/utkarsh-ee</a></p></div>
+<div class="row"><h3>insiderone</h3><p><a href="https://www.insiderone.in/@utkarsh.mishra" target="_blank" rel="noopener">insiderone.in/@utkarsh.mishra</a></p></div>
+<div class="row"><h3>email</h3><p><a href="mailto:utkarshmishranxy@gmail.com">utkarshmishranxy@gmail.com</a><br><a href="mailto:utkarsh.mishra@careers.insiderone.in">utkarsh.mishra@careers.insiderone.in</a></p></div>
 </section>
 </main>
 <footer><canvas id="garden" aria-label="Decorative field of code characters that clears under the pointer"></canvas></footer>
 <script>
 (()=>{
 const SX=9,SY=11,LIFE=550;
+const NEON={"#3d8f1f":"#39ff14","#1f6fd1":"#00e5ff","#8a3fc9":"#e14bff","#d06a12":"#ff9e00","#4a4f58":"#ff2d95"};
+let dark=false;
+const button=document.getElementById("theme");
+function setTheme(on){
+  dark=on;document.documentElement.dataset.theme=on?"dark":"light";
+  button.textContent="dark: "+(on?"on":"off");button.setAttribute("aria-pressed",on);
+}
+try{setTheme(localStorage.getItem("theme")==="dark")}catch(e){}
+button.addEventListener("click",()=>{setTheme(!dark);try{localStorage.setItem("theme",dark?"dark":"light")}catch(e){}});
 const themes=[
  ["#3d8f1f",'"BUG-08""simulate-401""Expired""10""login-view""toast-error""tx-view-106"'],
  ["#1f6fd1","@bugtest_401test_blank_merchanttest_listener_leak"],
@@ -77,7 +99,7 @@ const themes=[
 
 function garden(cv,mode){
   const g=cv.getContext("2d");
-  let cells=[],grid=new Map(),W=0,H=0,trail=[],last=null;
+  let cells=[],grid=new Map(),W=0,H=0,trail=[],last=null,shown=false;
   function build(){
     const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;
     W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
@@ -129,6 +151,7 @@ function garden(cv,mode){
     }
   });
   function frame(now){
+    if(shown!==dark){shown=dark;for(const c of cells)c.on=false;g.clearRect(0,0,W,H)}
     trail=trail.filter(p=>now-p.t<LIFE);
     for(const c of cells)c.off=now>=c.from&&now<c.to;
     for(const p of trail){
@@ -138,11 +161,16 @@ function garden(cv,mode){
         if(c&&Math.hypot(c.x-p.x,c.y-p.y)<rad)c.off=true;
       }
     }
+    // ambient decay: now and then a character fades almost away, then recovers
+    if(mode!=="full"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      for(let n=cells.length*.00035;Math.random()<n;n--){const c=cells[Math.random()*cells.length|0];c.d=c.d||now}
     for(const c of cells){
-      if(c.on===!c.off)continue;
+      if(c.on===!c.off&&!c.d)continue;
       c.on=!c.off;
-      if(c.on){g.fillStyle=c.c;g.fillText(c.ch,c.x,c.y)}
-      else g.clearRect(c.x-SX/2,c.y-SY/2,SX,SY);
+      let p=c.d?(now-c.d)/1400:0;
+      if(p>=1)c.d=p=0;
+      g.clearRect(c.x-SX/2,c.y-SY/2,SX,SY);
+      if(c.on){g.globalAlpha=1-.85*Math.sin(Math.PI*p);g.fillStyle=dark?NEON[c.c]:c.c;g.fillText(c.ch,c.x,c.y);g.globalAlpha=1}
     }
     if(cv.isConnected)requestAnimationFrame(frame);
   }
@@ -151,6 +179,68 @@ function garden(cv,mode){
   build();requestAnimationFrame(frame);
   return ()=>cells;
 }
+// text types itself in with a glitch as it scrolls into view
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const GLYPHS="<>/{}[]#$%&*01_=+";
+  const type=job=>{
+    let i=0;
+    const total=job.reduce((n,p)=>n+p.text.length,0),step=Math.max(.6,total/50);
+    const tick=()=>{
+      i+=step;
+      let left=Math.floor(i);
+      for(const p of job){
+        const n=Math.max(0,Math.min(left,p.text.length)),g=left>=0&&n<p.text.length?Math.min(3,p.text.length-n):0;
+        p.done.textContent=p.text.slice(0,n);
+        p.glitch.textContent=[...p.text.slice(n,n+g)].map(ch=>ch===" "?" ":GLYPHS[Math.random()*GLYPHS.length|0]).join("");
+        p.rest.textContent=p.text.slice(n+g);
+        left-=p.text.length;
+      }
+      if(i<total)requestAnimationFrame(tick);
+      else for(const p of job)p.box.replaceWith(p.text);
+    };
+    tick();
+  };
+  const jobs=new Map(),watch=new IntersectionObserver(list=>{
+    for(const en of list)if(en.isIntersecting){watch.unobserve(en.target);setTimeout(type,scrollY<10?1100:0,jobs.get(en.target))}
+  },{rootMargin:"0px 0px -8% 0px"});
+  for(const el of document.querySelectorAll("main h1,main h2,main h3,main p")){
+    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];
+    while(walker.nextNode())if(walker.currentNode.textContent.trim())nodes.push(walker.currentNode);
+    jobs.set(el,nodes.map(node=>{
+      const box=document.createElement("span"),done=document.createElement("span"),glitch=document.createElement("span"),rest=document.createElement("span"),text=node.textContent;
+      glitch.style.color="#e14bff";rest.style.visibility="hidden";rest.textContent=text;
+      box.append(done,glitch,rest);node.replaceWith(box);
+      return {box,done,glitch,rest,text};
+    }));
+    watch.observe(el);
+  }
+}
+
+// clicking blank white space bursts a few code characters
+addEventListener("click",e=>{
+  const t=e.target;
+  if(t.closest("a,button,canvas,#intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const range=document.createRange(),onText=[...t.childNodes].some(n=>{
+    if(n.nodeType!==3)return false;
+    range.selectNodeContents(n);
+    return [...range.getClientRects()].some(r=>e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom);
+  });
+  if(onText)return;
+  for(let i=0;i<16;i++){
+    const [color,str]=themes[Math.random()*themes.length|0],s=document.createElement("span");
+    s.textContent=str[Math.random()*str.length|0];
+    s.setAttribute("aria-hidden","true");
+    s.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;color:${dark?NEON[color]:color};font:600 14px "JetBrains Mono",monospace;pointer-events:none;z-index:15`;
+    document.body.append(s);
+    const a=Math.random()*Math.PI*2,d=25+Math.random()*55,x=Math.cos(a)*d,y=Math.sin(a)*d,spin=Math.random()*240-120;
+    s.animate([
+      {transform:"translate(-50%,-50%)",opacity:1},
+      {transform:`translate(${x}px,${y}px) rotate(${spin/2}deg)`,opacity:.9,offset:.45},
+      {transform:`translate(${x*1.25}px,${y+45}px) rotate(${spin}deg)`,opacity:0}
+    ],{duration:600+Math.random()*400,easing:"ease-out"}).onfinish=()=>s.remove();
+  }
+});
+
 const top=garden(document.getElementById("corner"),"corner");
 const footEl=document.getElementById("garden"),foot=garden(footEl,"footer");
 
@@ -181,4 +271,3 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
 </script>
 </body>
 </html>
- 
