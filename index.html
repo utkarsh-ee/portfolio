@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Utkarsh Mishra, portfolio</title>
-<meta name="claude:search" content="A light portfolio website for Utkarsh Mishra with interactive fields of colorful code characters at the top left and in the footer. Moving the pointer clears a stroke and clicking sends a wave. Includes education, certificates, about and LinkedIn contact sections.">
+<meta name="claude:search" content="A light portfolio website for Utkarsh Mishra with interactive fields of colorful code characters at the top left and in the footer. Moving the pointer clears a stroke and clicking sends a wave. Includes a playable 4-bit ripple-carry adder, education, certificates, about and contact sections.">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#14201c;--muted:#56605c;--line:#e3e7e5;--bg:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -43,13 +43,32 @@ footer{border-top:1px solid var(--line);padding-top:48px}
 </style>
 </head>
 <body>
-<nav><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#about">About</a><a href="#hello">Say hello</a><button id="theme" type="button" aria-pressed="false">dark: off</button></nav>
+<nav><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#silicon">Playground</a><a href="#tests">Tests</a><a href="#about">About</a><a href="#hello">Say hello</a><button id="theme" type="button" aria-pressed="false">dark: off</button></nav>
 <header>
 <canvas id="corner" aria-label="Decorative code characters that clear under the pointer"></canvas>
 </header>
 <main class="wrap">
 <h1>Utkarsh Mishra,<br>aspiring ASIC design engineer.</h1>
 <p class="intro">I study electrical and electronics engineering at IIT Madras, with a passion for microelectronics and VLSI.</p>
+
+<section id="silicon">
+<h2>Silicon playground</h2>
+<p>Flip the input bits and watch the carry ripple through four full adders, one stage at a time.</p>
+<div id="adder"></div>
+<div id="readout" role="status"></div>
+<div class="acts"><button type="button" data-run="15,1">longest ripple</button><button type="button" data-run="r">random</button><button type="button" data-run="0,0">reset</button></div>
+<pre><code>module full_adder(input a, b, cin, output sum, cout);
+  assign sum  = a ^ b ^ cin;
+  assign cout = (a &amp; b) | (cin &amp; (a ^ b));
+endmodule</code></pre>
+</section>
+
+<section id="tests">
+<h2>Live test runner</h2>
+<p>Run 20 checks against my PayFlow sandbox, then open the report from the real pytest suite.</p>
+<div class="acts"><button type="button" id="openrun">open runner here</button><a href="https://utkarsh-ee.github.io/payflow-qa-sandbox/runner.html" target="_blank" rel="noopener">open in a new tab</a></div>
+<div id="runbox"></div>
+</section>
 
 <section id="education">
 <h2>Education</h2>
@@ -268,6 +287,78 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   },2200);
 }
 })();
+</script>
+<style>
+:root{--on:#2f7d17}:root[data-theme="dark"]{--on:#39ff14}
+#adder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.5vw,18px);max-width:760px;text-align:center;align-items:end}
+#adder button,.acts button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;cursor:pointer;padding:4px 10px}
+#adder button{display:block;width:100%;margin-bottom:6px;padding:4px 0}
+.fa{border:2px solid var(--line);border-radius:6px;padding:14px 0;margin:8px 0;transition:border-color .2s,transform .2s}
+.fa.live{border-color:#d06a12;transform:translateY(-4px)}
+#adder .hi,.sum.hi{color:var(--on);border-color:var(--on);font-weight:600}
+.sum{border:1px solid var(--line);border-radius:4px;padding:4px 0}
+.carry{font-size:.8em;color:var(--muted)}
+#readout{margin:18px 0;font-size:1.3rem}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+#silicon pre{overflow-x:auto;border-left:3px solid #8a3fc9;padding:4px 0 4px 16px;font:inherit;font-size:.85rem;color:var(--muted)}
+</style>
+<script>
+(()=>{
+const box=document.getElementById("adder"),out=document.getElementById("readout"),A=[0,0,0,0],B=[0,0,0,0],cols=[];
+let timers=[];
+const el=(tag,cls,text,parent)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e};
+const over=el("div","","",box);
+el("div","carry","carry out",over);
+const cout=el("div","sum","0",over);
+for(let i=3;i>=0;i--){
+  const col=el("div","","",box),c={};
+  for(const [name,bits] of [["a",A],["b",B]]){
+    const b=el("button","","",col);b.type="button";
+    c[name]=()=>{b.textContent=name+i+"="+bits[i];b.className=bits[i]?"hi":"";b.setAttribute("aria-pressed",!!bits[i])};
+    b.addEventListener("click",()=>{bits[i]^=1;run()});
+  }
+  c.fa=el("div","fa","FA"+i,col);
+  c.sum=el("div","sum","0",col);
+  c.carry=el("div","carry","◀ 0",col);
+  cols[i]=c;
+}
+const lamp=(e,v,text)=>{e.textContent=text;e.classList.toggle("hi",!!v)};
+function run(){
+  timers.forEach(clearTimeout);timers=[];
+  const step=matchMedia("(prefers-reduced-motion: reduce)").matches?0:450;
+  const val=bits=>bits.reduce((n,v,i)=>n+(v<<i),0),a=val(A),b=val(B);
+  let carry=0;
+  for(const c of cols){c.a();c.b();c.fa.classList.remove("live");lamp(c.sum,0,"?");lamp(c.carry,0,"◀ ?")}
+  lamp(cout,0,"?");out.textContent=a+" + "+b+" = …";
+  cols.forEach((c,i)=>{
+    const s=A[i]^B[i]^carry,next=(A[i]&B[i])|(carry&(A[i]^B[i]));
+    carry=next;
+    timers.push(setTimeout(()=>{
+      if(i)cols[i-1].fa.classList.remove("live");
+      c.fa.classList.add("live");lamp(c.sum,s,s);lamp(c.carry,next,"◀ "+next);
+    },i*step));
+  });
+  const last=carry;
+  timers.push(setTimeout(()=>{
+    cols[3].fa.classList.remove("live");lamp(cout,last,last);
+    out.textContent=a+" + "+b+" = "+(a+b)+"  (binary "+(a+b).toString(2).padStart(5,"0")+")";
+  },4*step));
+}
+for(const btn of document.querySelectorAll("[data-run]"))btn.addEventListener("click",()=>{
+  const r=()=>Math.random()*16|0,[x,y]=btn.dataset.run==="r"?[r(),r()]:btn.dataset.run.split(",").map(Number);
+  for(let i=0;i<4;i++){A[i]=x>>i&1;B[i]=y>>i&1}
+  run();
+});
+run();
+})();
+</script>
+<script>
+document.getElementById("openrun").addEventListener("click",e=>{
+  const f=document.createElement("iframe");
+  f.src="https://utkarsh-ee.github.io/payflow-qa-sandbox/runner.html";f.title="PayFlow live test runner";
+  f.style.cssText="width:100%;height:720px;border:1px solid var(--line);margin-top:16px";
+  document.getElementById("runbox").append(f);e.target.disabled=true;
+});
 </script>
 </body>
 </html>
