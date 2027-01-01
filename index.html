@@ -54,7 +54,7 @@ footer{border-top:1px solid var(--line);padding-top:48px}
 </style>
 </head>
 <body>
-<nav><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#silicon">Playground</a><a href="#tests">Tests</a><a href="#about">About</a><a href="#hello">Say hello</a><button id="theme" type="button" aria-pressed="false">dark: off</button></nav>
+<nav><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#projects">Projects</a><a href="#silicon">Playground</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#hello">Say hello</a><button id="theme" type="button" aria-pressed="false">dark: off</button></nav>
 <header>
 <canvas id="corner" aria-label="Decorative code characters that clear under the pointer"></canvas>
 </header>
@@ -62,7 +62,14 @@ footer{border-top:1px solid var(--line);padding-top:48px}
 <h1>Utkarsh Mishra,<br>aspiring ASIC design engineer.</h1>
 <p class="intro">I study electrical and electronics engineering at IIT Madras, with a passion for microelectronics and VLSI.</p>
 
-<section id="silicon">
+<section id="projects">
+<h2>Projects</h2>
+<div class="acts" id="tracks"><button type="button" data-show="all">all</button><button type="button" data-show="python">python testing</button><button type="button" data-show="vlsi">vlsi / rtl</button><button type="button" data-show="design">design</button></div>
+<div class="row" data-track="python"><h3>PayFlow test automation</h3><p>Software QA: Python, Pytest and Playwright tests for a web payments sandbox with seeded bugs. <a href="#tests">Run the browser version</a></p></div>
+<div class="row" data-track="vlsi"><h3>4-bit adder playground</h3><p>Interactive demo of a ripple-carry adder, simulated in JavaScript, with the Verilog for one full adder. <a href="#silicon">Try it</a></p></div>
+</section>
+
+<section id="silicon" data-track="vlsi">
 <h2>Silicon playground</h2>
 <p>Flip the input bits and watch the carry ripple through four full adders, one stage at a time.</p>
 <div id="adder"></div>
@@ -74,8 +81,8 @@ footer{border-top:1px solid var(--line);padding-top:48px}
 endmodule</code></pre>
 </section>
 
-<section id="tests">
-<h2>Live test runner</h2>
+<section id="tests" data-track="python">
+<h2>PayFlow test runner</h2>
 <p>Run 20 checks against my PayFlow sandbox, then open the report from the real pytest suite.</p>
 <div class="acts"><button type="button" id="openrun">open runner here</button><a href="https://utkarsh-ee.github.io/payflow-qa-sandbox/runner.html" target="_blank" rel="noopener">open in a new tab</a></div>
 <div id="runbox"></div>
@@ -97,6 +104,11 @@ endmodule</code></pre>
 <div class="row"><h3>Who I am</h3><p>A motivated, detail-driven student based in Gorakhpur, Uttar Pradesh.</p></div>
 <div class="row"><h3>Where I’m headed</h3><p>I want to apply my technical skills to real problems, grow in electronic devices and contribute to innovative electronic system design.</p></div>
 <div class="row"><h3>Skills</h3><p>C, Python, object-oriented programming, FPGA and hardware architecture</p></div>
+</section>
+
+<section id="resume">
+<h2>Resume</h2>
+<div class="cv"><div id="paper" tabindex="0" aria-label="Resume preview"></div><div><div id="picks"></div><div class="acts"><button type="button" id="pickall">select all</button><button type="button" id="dl">download PDF</button></div><div id="dlnote" role="status"></div></div></div>
 </section>
 
 <section id="hello">
@@ -370,6 +382,105 @@ document.getElementById("openrun").addEventListener("click",e=>{
   f.style.cssText="width:100%;height:720px;border:1px solid var(--line);margin-top:16px";
   document.getElementById("runbox").append(f);e.target.disabled=true;
 });
+</script>
+<style>
+[hidden]{display:none!important}
+#tracks{margin-bottom:20px}
+#tracks button[aria-pressed="true"]{border-color:#3d8f1f;box-shadow:inset 0 -3px #3d8f1f}
+</style>
+<script>
+(()=>{
+  const items=document.querySelectorAll("[data-track]"),buttons=document.querySelectorAll("[data-show]");
+  const has=t=>t==="all"||[...items].some(i=>i.dataset.track===t);
+  function show(track){
+    if(!has(track))track="all";
+    for(const i of items)i.hidden=i.id==="tests"?track!=="python":i.id==="silicon"?track!=="vlsi":track!=="all"&&i.dataset.track!==track;
+    for(const a of document.querySelectorAll('nav a[href="#silicon"],nav a[href="#tests"]'))a.hidden=document.querySelector(a.getAttribute("href")).hidden;
+    for(const b of buttons)b.setAttribute("aria-pressed",b.dataset.show===track);
+    return track;
+  }
+  for(const b of buttons){
+    b.hidden=!has(b.dataset.show);
+    b.addEventListener("click",()=>{
+      const t=show(b.dataset.show),u=new URL(location.href);
+      t==="all"?u.searchParams.delete("track"):u.searchParams.set("track",t);
+      try{history.replaceState(null,"",u)}catch(e){}
+    });
+  }
+  document.querySelector('a[href="#tests"]').addEventListener("click",()=>show("python"));
+  for(const a of document.querySelectorAll('#projects a[href="#silicon"]'))a.addEventListener("click",()=>show("vlsi"));
+  show(new URLSearchParams(location.search).get("track")||"all");
+})();
+</script>
+<style>
+.cv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+#paper{height:520px;overflow:auto;background:#fff;color:#14201c;border:1px solid var(--line);box-shadow:0 6px 24px #0002;padding:28px;font:13px/1.55 Helvetica,Arial,sans-serif}
+#paper .nm{font-size:22px;font-weight:700}#paper .hd{margin:14px 0 4px;border-bottom:1px solid #bbb;font-weight:700;text-transform:uppercase}
+#paper .tt{font-weight:700;margin-top:6px}
+#picks label{display:block;margin-bottom:8px;cursor:pointer}
+@media(max-width:700px){.cv{grid-template-columns:1fr}}
+</style>
+<script>
+(()=>{
+  const HEAD=["Utkarsh Mishra","Aspiring ASIC Design Engineer","Gorakhpur, Uttar Pradesh | utkarshmishranxy@gmail.com","linkedin.com/in/utkarsh-ee | github.com/utkarsh-ee"];
+  const ITEMS=[
+    ["edu","Education","Education","Indian Institute of Technology Madras",["BS in Electrical and Electronics Engineering, Jan 2025 - May 2029"]],
+    ["skills","Skills","Skills","",["C, Python, object-oriented programming, FPGA and hardware architecture"]],
+    ["payflow","PayFlow (Python testing)","Projects","PayFlow test automation (Python, Pytest, Playwright)",["Software QA suite for a web payments sandbox with 10 seeded bugs","10 smoke, 10 regression and 3 self-healing locator tests, with a GitHub Actions workflow"]],
+    ["adder","4-bit adder demo (VLSI)","Projects","4-bit ripple-carry adder demo",["Interactive JavaScript simulation of carry propagation, shown with Verilog for a full adder"]],
+    ["fpga","FPGA certificate","Certificates","",["Inside the Grey Box: A Peek into FPGA Accelerators, IIT Madras, Jun 2026"]],
+    ["py","Python certificate","Certificates","",["Introduction to Programming Using Python, Harvard University, Apr 2025"]]];
+  const $=id=>document.getElementById(id),boxes={};
+  for(const [key,label] of ITEMS){
+    const l=document.createElement("label"),b=document.createElement("input");
+    b.type="checkbox";boxes[key]=b;l.append(b," "+label);$("picks").append(l);b.addEventListener("change",draw);
+  }
+  // one list of lines drives both the preview and the PDF
+  function lines(){
+    const out=HEAD.map((t,i)=>[i?"":"nm",t]);let section="";
+    for(const [key,,group,title,points] of ITEMS){
+      if(!boxes[key].checked)continue;
+      if(group!==section)out.push(["hd",section=group]);
+      if(title)out.push(["tt",title]);
+      for(const p of points)out.push(["","- "+p]);
+    }
+    return out;
+  }
+  function draw(){
+    $("paper").replaceChildren(...lines().map(([c,t])=>{const d=document.createElement("div");d.className=c;d.textContent=t;return d}));
+  }
+  function preset(track){
+    for(const k in boxes)boxes[k].checked=true;
+    boxes.adder.checked=track==="vlsi";
+    if(track==="vlsi")boxes.payflow.checked=false;
+    draw();
+  }
+  preset(new URLSearchParams(location.search).get("track"));
+  for(const b of document.querySelectorAll("[data-show]"))b.addEventListener("click",()=>preset(b.dataset.show));
+  $("pickall").addEventListener("click",()=>{for(const k in boxes)boxes[k].checked=true;draw()});
+  function save(){
+    const doc=new window.jspdf.jsPDF({unit:"pt",format:"a4"});let y=56;
+    for(const [c,t] of lines()){
+      const size=c==="nm"?20:10.5;
+      doc.setFont("helvetica",c?"bold":"normal");doc.setFontSize(size);
+      if(c==="hd")y+=10;
+      for(const row of doc.splitTextToSize(c==="hd"?t.toUpperCase():t,495)){
+        if(y>790){doc.addPage();y=56}
+        doc.text(row,50,y);y+=size*1.45;
+      }
+      if(c==="hd"){doc.line(50,y-11,545,y-11);y+=4}
+    }
+    doc.save("Utkarsh_Mishra_Resume.pdf");
+  }
+  $("dl").addEventListener("click",()=>{
+    if(window.jspdf)return save();
+    const s=document.createElement("script");
+    s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+    s.onload=()=>{$("dlnote").textContent="";save()};
+    s.onerror=()=>{$("dlnote").textContent="Could not load the PDF tool. Please try again.";s.remove()};
+    $("dlnote").textContent="Preparing PDF…";document.body.append(s);
+  });
+})();
 </script>
 </body>
 </html>
